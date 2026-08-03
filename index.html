@@ -1,146 +1,266 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-    <title>Jesus Barocio - Personal Homepage</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Jesus Barocio Garibay</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background-color: #e3e3e3;
+            font-family: Georgia, 'Times New Roman', serif;
+            margin: 0;
+            padding: 18px;
+        }
+
+        .frame {
+            min-height: calc(100vh - 36px);
+            padding: 40px 60px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name {
+            font-size: 21px;
+            color: #1a1a1a;
+            margin-bottom: 36px;
+        }
+
+        .main {
+            display: flex;
+            flex: 1;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .portrait-wrap {
+            flex: 0 0 auto;
+        }
+
+        .portrait {
+            width: 480px;
+            max-width: 42vw;
+            display: block;
+            border-radius: 45% / 40%;
+            overflow: hidden;
+        }
+
+        .right-col {
+            flex: 1;
+            padding-top: 6px;
+        }
+
+        .nav-section {
+            display: flex;
+            gap: 48px;
+            font-size: 21px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 10px;
+            margin-bottom: 28px;
+        }
+
+        .nav-section span {
+            cursor: pointer;
+        }
+
+        .nav-section span:hover,
+        .nav-section span.active {
+            text-decoration: underline;
+        }
+
+        .content-section {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #222;
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            font-size: 21px;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .content-section p {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .content-section ul {
+            margin: 0 0 16px 0;
+            padding-left: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 8px;
+        }
+
+        .social-bar {
+            position: absolute;
+            bottom: 32px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .social-bar .tag {
+            font-size: 14px;
+            color: #999;
+            font-family: monospace;
+        }
+
+        .social-bar a {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-bar img,
+        .social-bar svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        @media (max-width: 800px) {
+            .main {
+                flex-direction: column;
+            }
+            .portrait {
+                max-width: 90vw;
+                width: 300px;
+            }
+            .social-bar {
+                position: static;
+                margin-top: 40px;
+                justify-content: flex-end;
+            }
+        }
+    </style>
 </head>
-<body bgcolor="#E8E8E8" text="#000000" link="#0000FF" vlink="#800080" alink="#FF0000">
+<body>
+    <div class="frame">
+        <div class="name">Jesus Barocio Garibay</div>
 
-<!-- Main Container Table -->
-<table width="900" border="0" cellpadding="0" cellspacing="0" align="center">
-    <tr>
-        <td>
-            <!-- Header -->
-            <table width="100%" border="2" cellpadding="10" cellspacing="0" bgcolor="#CCCCFF" bordercolor="#000080">
-                <tr>
-                    <td align="center">
-                        <font size="6" face="Arial, Helvetica, sans-serif"><b>Hello There</b></font>
-                        <br>
-                        <font size="2" face="Courier New">~ Est. 2025 ~</font>
-                    </td>
-                </tr>
-            </table>
+        <div class="main">
+            <div class="portrait-wrap">
+                <img src="website_portrait.png" alt="ASCII portrait" class="portrait">
+            </div>
 
-            <br>
+            <div class="right-col">
+                <div class="nav-section">
+                    <span class="active" onclick="showSection('about', this)">About Me</span>
+                    <span onclick="showSection('experience', this)">Experience</span>
+                    <span onclick="showSection('projects', this)">Projects</span>
+                </div>
 
-            <!-- Navigation Bar -->
-            <table width="100%" border="1" cellpadding="5" cellspacing="0" bgcolor="#FFFFE0" bordercolor="#000000">
-                <tr>
-                    <td align="center" width="33%">
-                        <font size="3" face="Arial"><b><a href="index.html">[ HOME ]</a></b></font>
-                    </td>
-                    <td align="center" width="33%">
-                        <font size="3" face="Arial"><b><a href="projects.html">[ PROJECTS ]</a></b></font>
-                    </td>
-                    <td align="center" width="34%">
-                        <font size="3" face="Arial"><b><a href="experience.html">[ EXPERIENCE ]</a></b></font>
-                    </td>
-                </tr>
-            </table>
+                <div id="about" class="content-section active">
+                    <p>Jesus Barocio Garibay is a Software Engineer based in Beaverton, OR, currently building .NET/Blazor applications and SQL Server-backed reporting tools at Morrow Equipment Company. He holds a BS in Computer Science and Data Science from Willamette University, where he graduated on the Dean's List with a STEM Fellowship and played varsity tennis.</p>
 
-            <br>
+                    <p>His work spans backend systems (Java, Spring Boot, .NET, PostgreSQL, SQL Server) and modern frontends (React, TypeScript), with a focus on shipping software that's actually deployed and usable, not just prototyped. He's comfortable across the stack: designing APIs, writing automated tests, wiring up CI/CD, and deploying to cloud infrastructure.</p>
 
-            <!-- Main Content Table -->
-            <table width="100%" border="2" cellpadding="15" cellspacing="0" bgcolor="#FFFFFF" bordercolor="#666666">
-                <tr>
-                    <td>
-                        <center>
-                            <font size="5" face="Arial" color="#CC0000"><b>About Me</b></font>
-                            <hr width="50%" size="3" color="#CC0000">
-                        </center>
+                    <p>Outside of work, Jesus builds side projects that mix his interests in AI, sports, and low-level systems programming &mdash; from a Claude-powered tennis coaching app to a console-based Snake game written in C.</p>
 
-                        <br>
+                    <p><strong>Languages:</strong> Java, Python, SQL, C#, TypeScript, JavaScript (ES6+), R, C, HTML/CSS<br>
+                    <strong>Backend &amp; APIs:</strong> Spring Boot, Spring MVC, Spring Security, REST/JSON, Hibernate/JPA, .NET, microservices<br>
+                    <strong>Databases:</strong> PostgreSQL, SQL Server, H2, database design &amp; optimization<br>
+                    <strong>Cloud &amp; Data:</strong> AWS, Supabase, data pipelines, data modeling<br>
+                    <strong>Tools:</strong> Git, Docker, Maven, JUnit, Mockito, Jest, GitHub Actions CI/CD, Agile/Scrum</p>
+                </div>
 
-                        <!-- Photo and Bio Table -->
-                        <table width="100%" border="0" cellpadding="10" cellspacing="0">
-                            <tr>
-                                <td width="250" valign="top" align="center">
-                                    <!-- Photo placeholder -->
-                                    <table border="3" cellpadding="5" bordercolor="#000080" bgcolor="#CCCCFF">
-                                        <tr>
-                                            <td align="center">
-                                                <img src="Bape-Baby-Milo-Plush-Shark-Mobile-Bag-Blue.png" width="200" height="auto" alt="Jesus Barocio">
-                                                <br>
-                                                <font size="2" face="Arial"><i>Jesus Barocio</i></font>
-                                            </td>
-                                        </tr>
-                                    </table>
+                <div id="experience" class="content-section">
+                    <h2>Experience</h2>
 
-                                    <br>
+                    <p><strong>Software Engineer I</strong> &mdash; Morrow Equipment Company, Salem, OR <span style="color:#666;">(Oct. 2024 &ndash; Present)</span></p>
+                    <ul>
+                        <li>Partnered with sales and engineering stakeholders to migrate 50+ pages to a modern .NET/Blazor framework, resulting in 40% faster load times.</li>
+                        <li>Designed and maintained SQL Server views, stored procedures, and triggers for business reporting and data integrity.</li>
+                        <li>Integrated the Trello and SendGrid APIs to automate ticket workflows and email notifications.</li>
+                        <li>Conducted root cause analysis of software errors, decreasing bug resolution time through systematic testing with agile teams.</li>
+                        <li>Revamped the Help Ticket system onto a new .NET-based platform for faster bug resolution.</li>
+                    </ul>
 
-                                    <!-- Quick Info Box -->
-                                    <table width="100%" border="2" cellpadding="8" bgcolor="#FFFFCC" bordercolor="#999999">
-                                        <tr>
-                                            <td>
-                                                <font size="2" face="Verdana">
-                                                    <b>Quick Info:</b><br>
-                                                    <hr size="1">
-                                                    <b>Location:</b> Portland, OR<br>
-                                                    <b>Status:</b> Software Engineer I<br>
-                                                    <b>Interests:</b> Tennis, Video Games, AI, Machine Learning
-                                                </font>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
+                    <p><strong>Desktop Technician</strong> &mdash; Salem Health, Salem, OR <span style="color:#666;">(Jan. 2024 &ndash; Oct. 2024)</span></p>
+                    <ul>
+                        <li>Prioritized and resolved 200+ technical issues across 500+ endpoints, achieving 98% client satisfaction.</li>
+                        <li>Administered endpoint protection and troubleshooting across a large Windows environment.</li>
+                        <li>Wrote Python scripts to automate IT operations, including privilege-aware ServiceNow ticket creation triggered by endpoint health metrics.</li>
+                        <li>Supported identity and access management workflows across user accounts and workstations.</li>
+                    </ul>
 
-                                <td valign="top">
-                                    <font size="3" face="Times New Roman, Times, serif">
-                                        <p>
-                                            <b>Hello and welcome!</b> Thanks for stopping by my little homage of the early days of the internet.
-                                            My name is Jesus Barocio, and I'm a software developer and computer science enthusiast.
-                                        </p>
+                    <p><strong>Lead Technical Assistant</strong> &mdash; Willamette University, Salem, OR <span style="color:#666;">(Aug. 2020 &ndash; May 2024)</span></p>
+                    <ul>
+                        <li>Led two major infrastructure projects while a student: installed WAPs in every dorm room and configured 30+ teaching stations for hybrid learning.</li>
+                    </ul>
 
-                                        <p>
-                                            Born and raised in Oregon, I've always been fascinated by the intersection of
-                                            technology and creativity.
-                                        </p>
+                    <p><strong>Education</strong></p>
+                    <ul>
+                        <li>BS, Computer Science &amp; Data Science &mdash; Willamette University, Salem, OR (Aug. 2020 &ndash; Jan. 2025). Dean's List, STEM Fellowship, Varsity Tennis (2020&ndash;2022).</li>
+                    </ul>
+                </div>
 
-                                        <p>
-                                            I have a strong foundation in multiple programming languages including <b>Python</b>,
-                                            <b>C#</b>, and <b>SQL</b> and <b>JavaScript</b>. My skill set spans both front-end and back-end
-                                            development, and I'm always eager to learn new technologies and frameworks.
-                                        </p>
+                <div id="projects" class="content-section">
+                    <h2>Projects</h2>
 
-                                        <p>
-                                            When I'm not at work or working on my own side projects I am most likely playing Tennis or Video Games
-                                        </p>
+                    <p><strong><a href="https://github.com/jbgaribay/bederer-ai-app" target="_blank" rel="noopener">Bederer AI &ndash; Tennis Swing Coach</a></strong> (Java, Spring Boot, React, Claude API, PostgreSQL, Docker)</p>
+                    <ul>
+                        <li>Upload a video of your tennis swing and get an AI-generated technique breakdown &mdash; stance, backswing, contact point, follow-through, footwork &mdash; with scores tracked over time.</li>
+                        <li>Spring Boot backend extracts frames via ffmpeg and analyzes them through Claude's vision API; secured with Spring Security and persisted to Postgres via JPA/Hibernate; deployed live via a Render Blueprint.</li>
+                    </ul>
 
-                                        <p>
-                                            Feel free to check out my <a href="projects.html"><b>projects</b></a> or learn more
-                                            about my <a href="experience.html"><b>professional experience</b></a>
-                                        </p>
-                                    </font>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
+                    <p><strong><a href="https://github.com/jbgaribay/PokeTerminal" target="_blank" rel="noopener">PokeTerminal</a></strong> (Python)</p>
+                    <ul>
+                        <li>Command-line Pokedex that pulls live data from the PokeAPI &mdash; stats, abilities, types, breeding info &mdash; and renders each Pokemon's sprite as ASCII art directly in the terminal.</li>
+                    </ul>
 
-            <br>
+                    <p><strong><a href="https://github.com/jbgaribay/snek" target="_blank" rel="noopener">snek</a></strong> (C)</p>
+                    <ul>
+                        <li>Console-based Snake game built from scratch using raw networking, system calls, and data structures &mdash; no game engine, just standard I/O.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
 
-            <!-- Footer -->
-            <table width="100%" border="1" cellpadding="8" cellspacing="0" bgcolor="#CCCCCC" bordercolor="#666666">
-                <tr>
-                    <td align="center">
-                        <font size="2" face="Arial">
-                            <img src="ascii-art__3_-removebg-preview.png" width="60" height="auto" alt="*" align="absmiddle">
-                            &nbsp;
-                            Last Updated: October 2025
-                            &nbsp;
-                            <img src="back.png" width="60" height="auto" alt="*" align="absmiddle">
-                            <br>
-                            <font size="1">Best viewed in Netscape Navigator 4.0 or higher</font>
-                        </font>
-                    </td>
-                </tr>
-            </table>
+        <div class="social-bar">
+            <span class="tag">git...</span>
+            <a href="https://www.linkedin.com/in/jesus-barocio-garibay-927641210" target="_blank" rel="noopener">
+                <img src="linkedinlogo.png" alt="LinkedIn">
+            </a>
+            <a href="https://github.com/jbgaribay" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#fff" width="30" height="30">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
 
-        </td>
-    </tr>
-</table>
-
+    <script>
+        function showSection(id, el) {
+            document.querySelectorAll('.content-section').forEach(function (section) {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-section span').forEach(function (span) {
+                span.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+        }
+    </script>
 </body>
 </html>
